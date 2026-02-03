@@ -1,0 +1,16 @@
+# Python virtual env & cache
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables
+.env
+
+# Runtime / LLM artifacts
+artifacts/
+chroma_storage/
+*.log
+
+# OS junk
+.DS_Store

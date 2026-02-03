@@ -1,0 +1,67 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "mindSync://schemas/analysis_v1.1.json",
+    "title": "MindSync Analysis Schema v1.1",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "entry_id",
+        "schema_version",
+        "mood_score",
+        "primary_emotions",
+        "risk_flag",
+        "key_events",
+        "cbt_suggestion"
+    ],
+    "properties": {
+        "entry_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_\\-:.]+$"
+        },
+        "schema_version": {
+            "const": "analysis_v1.1"
+        },
+        "mood_score": {
+            "type": "integer",
+            "minimum": -10,
+            "maximum": 10,
+            "description": "Range: -10 (severe distress) to +10 (ecstatic/manic). 0 is neutral."
+        },
+        "primary_emotions": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 3,
+            "items": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 32,
+                "pattern": "^[a-z]+(?:[a-z\\-]*[a-z]+)?$",
+                "description": "Lowercase, English only. Examples: anxiety, dread, guilt"
+            },
+            "uniqueItems": true
+        },
+        "risk_flag": {
+            "type": "boolean",
+            "description": "Must be true ONLY for explicit self-harm/suicide ideation, concrete planning/prep, or severe physiological depression signals."
+        },
+        "key_events": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 200
+            },
+            "description": "1-5 distinct events, short phrases (deterministic)."
+        },
+        "cbt_suggestion": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 800,
+            "description": "1-sentence CBT-style reframing suggestion. NOTE: crisis routing is enforced by system logic/tests, not strictly by this schema in MVP."
+        }
+    }
+}
